@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EV Pulse | India Adoption Intelligence</title>
+  <meta name="description" content="EV market adoption and buyer insights dashboard for India.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="EV Pulse home">
+      <span class="brand-mark"><span></span></span>
+      <span>EV Pulse</span>
+    </a>
+
+    <nav class="nav" aria-label="Dashboard sections">
+      <button class="nav-item active" data-section="overview">
+        <span class="nav-icon">⌂</span><span>Overview</span>
+      </button>
+      <button class="nav-item" data-section="audience">
+        <span class="nav-icon">◎</span><span>Audience</span>
+      </button>
+      <button class="nav-item" data-section="motivation">
+        <span class="nav-icon">◇</span><span>Motivation</span>
+      </button>
+      <button class="nav-item" data-section="vehicle">
+        <span class="nav-icon">▱</span><span>Vehicles</span>
+      </button>
+      <button class="nav-item" data-section="market">
+        <span class="nav-icon">↗</span><span>Market trends</span>
+      </button>
+      <a class="nav-item" href="/statistical-concepts" style="text-decoration:none">
+        <span class="nav-icon">∑</span><span>Stats concepts</span>
+      </a>
+    </nav>
+
+    <button class="download-link" id="downloadCsv">
+      <span class="nav-icon">↓</span><span>Download data</span>
+    </button>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Market intelligence</p>
+        <h1 id="pageTitle">EV adoption overview</h1>
+      </div>
+      <div class="topbar-actions">
+        <label class="search" aria-label="Search dashboard">
+          <span>⌕</span>
+          <input id="searchInput" type="search" placeholder="Search insights">
+        </label>
+        <label class="select-wrap">
+          <span>State</span>
+          <select id="stateFilter">
+            <option value="All">All states</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <section class="metrics" id="metrics" aria-label="Key metrics"></section>
+
+    <section class="section-heading">
+      <div>
+        <p class="eyebrow" id="sectionEyebrow">Dashboard</p>
+        <h2 id="sectionTitle">Key insights</h2>
+      </div>
+      <button class="outline-button" id="clearFilters">Clear filters</button>
+    </section>
+
+    <section class="chart-grid" id="chartGrid"></section>
+  </main>
+
+  <div class="modal" id="chartModal" role="dialog" aria-modal="true" aria-label="Chart preview">
+    <button class="modal-close" id="modalClose" aria-label="Close preview">×</button>
+    <img id="modalImage" alt="">
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EV Pulse | Statistical Concepts</title>
+  <meta name="description" content="Statistical concepts illustrated with real EV adoption dataset (4,000 records).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/statistical-concepts.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="EV Pulse home">
+      <span class="brand-mark"><span></span></span>
+      <span>EV Pulse</span>
+    </a>
+    <nav class="nav" aria-label="Dashboard sections">
+      <a class="nav-item" href="/" style="text-decoration:none"><span class="nav-icon">⌂</span><span>Overview</span></a>
+      <a class="nav-item" href="/" style="text-decoration:none"><span class="nav-icon">◎</span><span>Audience</span></a>
+      <a class="nav-item" href="/" style="text-decoration:none"><span class="nav-icon">◇</span><span>Motivation</span></a>
+      <a class="nav-item" href="/" style="text-decoration:none"><span class="nav-icon">▱</span><span>Vehicles</span></a>
+      <a class="nav-item" href="/" style="text-decoration:none"><span class="nav-icon">↗</span><span>Market trends</span></a>
+      <a class="nav-item active" href="/statistical-concepts" style="text-decoration:none"><span class="nav-icon">∑</span><span>Stats concepts</span></a>
+    </nav>
+    <a class="download-link" href="/download/csv" style="text-decoration:none">
+      <span class="nav-icon">↓</span><span>Download data</span>
+    </a>
+  </aside>
+
+  <main class="main sc-main">
+    <header class="topbar sc-topbar">
+      <div>
+        <p class="eyebrow">Based on 4,000 real EV records</p>
+        <h1>Statistical Concepts</h1>
+      </div>
+      <div class="sc-nav-pills" id="conceptNav">
+        <button class="sc-pill active" data-target="sec-normal">Normal Dist.</button>
+        <button class="sc-pill" data-target="sec-skewness">Skewness</button>
+        <button class="sc-pill" data-target="sec-kurtosis">Kurtosis</button>
+        <button class="sc-pill" data-target="sec-outliers">Outliers</button>
+        <button class="sc-pill" data-target="sec-percentiles">Percentiles</button>
+      </div>
+    </header>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         1. NORMAL DISTRIBUTION
+    ══════════════════════════════════════════════════════════════════ -->
+    <section class="sc-section" id="sec-normal">
+      <div class="sc-section-head">
+        <span class="sc-badge">1</span>
+        <h2>Normal Distribution</h2>
+      </div>
+      <div class="sc-grid">
+
+        <div class="sc-card sc-card--wide">
+          <h3 class="sc-card-title">What is it?</h3>
+          <p>A <strong>normal distribution</strong> (Gaussian) is a symmetric, bell-shaped curve where data clusters around the mean. The mean, median and mode are all equal. The empirical rule applies: ~68% of values lie within ±1σ, ~95% within ±2σ, ~99.7% within ±3σ.</p>
+          <div class="sc-formula">f(x) = (1 / σ√2π) · e<sup>−½((x−μ)/σ)²</sup> &nbsp;&nbsp;|&nbsp;&nbsp; μ±σ → 68% &nbsp;|&nbsp; μ±2σ → 95% &nbsp;|&nbsp; μ±3σ → 99.7%</div>
+          <p class="sc-realworld">📊 <strong>Dataset insight:</strong> <em>Buyer Satisfaction Score</em> is the closest to normal in this dataset — mean 4.16 ≈ median 4.20, skew −0.29 (nearly symmetric). EV Price and Battery Capacity are strongly right-skewed and do NOT follow a normal distribution.</p>
+        </div>
+
+        <div class="sc-card">
+          <h3 class="sc-card-title">Normal Curve — Select a column</h3>
+          <div class="sc-controls" style="margin-bottom:8px">
+            <label>Column
+              <select id="nd-col">
+                <option value="buyer_satisfaction_score" selected>Buyer Satisfaction Score</option>
+                <option value="ex_showroom_price_inr_lakhs">EV Price (₹ Lakhs)</option>
+                <option value="driving_range_km">Driving Range (km)</option>
+                <option value="battery_capacity_kwh">Battery Capacity (kWh)</option>
+                <option value="annual_co2_saved_tons">CO₂ Saved (tons)</option>
+                <option value="petrol_price_per_liter_inr">Petrol Price (₹/L)</option>
+                <option value="govt_subsidy_inr">Govt Subsidy (₹)</option>
+              </select>
+            </label>
+          </div>
+          <canvas id="chart-normal" style="height:200px"></canvas>
+          <p class="sc-stat-row" id="nd-info"></p>
+          <p class="sc-hint">The curve shows the theoretical normal distribution for the selected column's mean and std deviation. The shaded region is μ±1σ (68%).</p>
+        </div>
+
+        <div class="sc-card">
+          <h3 class="sc-card-title">Python Implementation</h3>
+          <pre class="sc-code"><code>import pandas as pd
+import numpy as np
+from scipy.stats import norm, normaltest
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("ev_data_clean.csv")
+col = df["buyer_satisfaction_score"]
+
+mu, sigma = col.mean(), col.std()
+# Formal normality test
+stat, p = normaltest(col)
+print(f"μ={mu:.2f}, σ={sigma:.4f}")
+print(f"Normal test p={p:.4f}")  # p>0.05 → normal
+
+x = np.linspace(mu - 4*sigma, mu + 4*sigma, 300)
+plt.hist(col, bins=30, density=True, alpha=0.4)
+plt.plot(x, norm.pdf(x, mu, sigma))
+plt.show()</code></pre>
+        </div>
+
+        <div class="sc-card">
+          <h3 class="sc-card-title">📝 Practice Question</h3>
+          <p>Buyer Satisfaction Score: mean = <strong>4.16</strong>, std dev = <strong>0.44</strong>. Using the empirical rule, between what two values would you expect 95% of satisfaction scores to fall?</p>
+          <button class="sc-reveal-btn" data-answer="μ ± 2σ = 4.16 ± 0.88 → between 3.28 and 5.04. Since the max is 5.0, in practice 95% of scores fall between ~3.28 and 5.0.">Show answer</button>
+          <p class="sc-answer" hidden></p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         2. SKEWNESS
+    ══════════════════════════════════════════════════════════════════ -->
+    <section class="sc-section" id="sec-skewness">
+      <div class="sc-section-head">
+        <span class="sc-badge">2</span>
+        <h2>Skewness</h2>
+      </div>
+      <div class="sc-grid">
+
+        <div class="sc-card sc-card--wide">
+          <h3 class="sc-card-title">What is it?</h3>
+          <p><strong>Skewness</strong> measures the asymmetry of a distribution around the mean. Zero = symmetric. Positive (right) skew = long tail to the right, most data on the left. Negative (left) skew = long tail to the left, most data on the right.</p>
+          <div class="sc-formula">Skewness = (n / (n−1)(n−2)) · Σ((xᵢ−x̄)/s)³ &nbsp;&nbsp;|&nbsp;&nbsp; &gt;0.5 Right-skewed &nbsp;|&nbsp; &lt;−0.5 Left-skewed</div>
+          <p class="sc-realworld">📊 <strong>Dataset findings:</strong> EV Price skew = <strong>+1.98</strong> (strongly right — most EVs are affordable, a few premium models stretch the tail). Govt Subsidy skew = <strong>+2.38</strong> (most subsidies are small, a few are extremely large). Petrol Price skew = <strong>−2.13</strong> (strongly left — most prices cluster at the high end, a few very low outliers).</p>
+        </div>
+
+        <div class="sc-card sc-card--wide">
+          <h3 class="sc-card-title">Real Data — Skewness Comparison (3 columns from your dataset)</h3>
+          <canvas id="chart-skew-compare" style="height:220px"></canvas>
+          <p class="sc-hint">Blue = EV Price (+1.98, strong right skew) &nbsp;|&nbsp; Green = Satisfaction (−0.29, symmetric) &nbsp;|&nbsp; Orange = Petrol Price (−2.13, strong left skew). Coloured dashes = mean, grey dashes = median.</p>
+        </div>
+
+        <div class="sc-card">
+          <h3 class="sc-card-title">Positive Skew in Dataset</h3>
+          <ul class="sc-list">
+            <li><strong>EV Price:</strong> skew = +1.98 (mean ₹6.65L &gt; median ₹1.52L)</li>
+            <li><strong>Govt Subsidy:</strong> skew = +2.38 (mean ₹46,850 &gt; median ₹21,200)</li>
+            <li><strong>Battery Capacity:</strong> skew = +1.57 (mean 16.4 kWh &gt; median 4.4 kWh)</li>
+            <li><strong>Driving Range:</strong> skew = +1.21 (mean 251 km &gt; median 185 km)</li>
+          </ul>
+        </div>
+
+        <div class="sc-card">
+          <h3 class="sc-card-title">Negative Skew in Dataset</h3>
+          <ul class="sc-list">
+            <li><strong>Petrol Price:</strong> skew = −2.13 (median ₹103.96 &gt; mean ₹101.88)</li>
+            <li><strong>Satisfaction Score:</strong> skew = −0.29 (nearly symmetric, slight left lean)</li>
+          </ul>
+          <p style="font-size:13px; margin:0; color:var(--muted)">When mean &lt; median, the distribution is left-skewed — most values are high and a few are very low.</p>
+        </div>
+
+        <div class="sc-card">
+          <h3 class="sc-card-title">Python Implementation</h3>
+          <pre class="sc-code"><code>import pandas as pd
+from scipy.stats import skew
+
+df = pd.read_csv("ev_data_clean.csv")
+
+for col in ["ex_showroom_price_inr_lakhs",
+            "buyer_satisfaction_score",
+            "petrol_price_per_liter_inr"]:
+    s = df[col].dropna()
+    sk = skew(s)
+    direction = "right" if sk > 0.5 else "left" if sk < -0.5 else "symmetric"
+    print(f"{col}: skew={sk:.4f} ({direction})")
+    print(f"  mean={s.mean():.2f}, median={s.median():.2f}")</code></pre>
+        </div>
+
+        <div class="sc-card">
+          <h3 class="sc-card-title">📝 Practice Question</h3>
+          <p>EV Price: mean = ₹6.65L, median = ₹1.52L, mode = ₹1.34L. What type of skew is this, and why does the mean differ so much from the median?</p>
+          <button class="sc-reveal-btn" data-answer="Strongly positive (right) skewed — skew = +1.98. Mean > Median > Mode. The mean is dragged right by a small number of very expensive premium EVs (up to ₹45.27L), while the majority of EVs in the dataset are budget two-wheelers priced under ₹2L.">Show answer</button>
+          <p class="sc-answer" hidden></p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         3. KURTOSIS
+    ══════════════════════════════════════════════════════════════════ -->
+    <section class="sc-section" id="sec-kurtosis">
+      <div class="sc-section-head">
+        <span class="sc-badge">3</span>
+        <h2>Kurtosis</h2>
+      </div>
+      <div class="sc-grid">
+
+        <div class="sc-card sc-card--wide">
+          <h3 class="sc-card-title">What is it?</h3>
+          <p><strong>Kurtosis</strong> measures the "tailedness" or peakedness of a distribution. <em>Excess kurtosis</em> (Fisher's definition) compares against a normal distribution (baseline = 0). High positive kurtosis means a sharp central peak with heavy tails and more extreme values.</p>
+          <div class="sc-formula">Excess Kurtosis = (1/n·Σ(xᵢ−μ)⁴/σ⁴) − 3 &nbsp;|&nbsp; Leptokurtic &gt; 0 &nbsp;|&nbsp; Mesokurtic ≈ 0 &nbsp;|&nbsp; Platykurtic &lt; 0</div>
+          <p class="sc-realworld">📊 <strong>Dataset findings:</strong> Govt Subsidy has excess kurtosis <strong>+8.19</strong> (extremely leptokurtic — most subsidies are very small, but extreme outliers up to ₹4.44L exist). Buyer Satisfaction has kurtosis <strong>−0.19</strong> (platykurtic — scores are spread relatively uniformly). Driving Range is <strong>+0.46</strong> (near normal / mesokurtic).</p>
+        </div>
+
+        <div class="sc-card sc-card--wide">
+          <h3 class="sc-card-title">Real Data — Kurtosis Comparison (3 columns from your dataset)</h3>
+          <canvas id="chart-kurt-compare" style="height:220px"></canvas>
+          <p class="sc-hint">Blue = Govt Subsidy (kurt +8.19, leptokurtic — sharp spike, heavy tail) &nbsp;|&nbsp; Green = Driving Range (kurt +0.46, mesokurtic) &nbsp;|&nbsp; Orange = Satisfaction (kurt −0.19, platykurtic — flat, even spread)</p>
+        </div>
+
+        <div class="sc-card">
+          <h3 class="sc-card-title">Kurtosis Values in Dataset</h3>
+          <ul class="sc-list">
+            <li><strong>Govt Subsidy:</strong> +8.19 → Leptokurtic</li>
+            <li><strong>EV Price:</strong> +4.98 → Leptokurtic</li>
+            <li><strong>Petrol Price:</strong> +4.36 → Leptokurtic</li>
+            <li><strong>Battery Capacity:</strong> +2.37 → Leptokurtic</li>
+            <li><strong>Driving Range:</strong> +0.46 → Mesokurtic</li>
+            <li><strong>Satisfaction Score:</strong> −0.19 → Platykurtic</li>
+            <li><strong>CO₂ Saved:</strong> −0.14 → Platykurtic</li>
+          </ul>
+        </div>
+
+        <div class="sc-card">
+          <h3 class="sc-card-title">Python Implementation</h3>
+          <pre class="sc-code"><code>import pandas as pd
+from scipy.stats import kurtosis
+
+df = pd.read_csv("ev_data_clean.csv")
+
+cols = ["govt_subsidy_inr", "driving_range_km",
+        "buyer_satisfaction_score"]
+for col in cols:
+    s = df[col].dropna()
+    # fisher=True → excess kurtosis (normal=0)
+    k = kurtosis(s, fisher=True)
+    t = ("Leptokurtic" if k > 0.5
+         else "Platykurtic" if k < -0.5
+         else "Mesokurtic")
+    print(f"{col}: {k:.4f} ({t})")</code></pre>
+        </div>
+
+        <div class="sc-card">
+          <h3 class="sc-card-title">📝 Practice Question</h3>
+          <p>Govt Subsidy has excess kurtosis = +8.19. What does this tell you about how subsidies are distributed across EV buyers? Would the mean be a good measure of the typical subsidy?</p>
+          <button class="sc-reveal-btn" data-answer="Strongly leptokurtic (+8.19): extremely sharp peak with heavy tails. Most buyers (median ₹21,200) receive a relatively modest subsidy, but the distribution has a very long right tail — a few buyers received up to ₹4.44L. The mean (₹46,849) is misleadingly high and NOT representative of the typical buyer. Median is a much better measure here.">Show answer</button>
+          <p class="sc-answer" hidden></p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         4. OUTLIERS
+    ══════════════════════════════════════════════════════════════════ -->
+    <section class="sc-section" id="sec-outliers">
+      <div class="sc-section-head">
+        <span class="sc-badge">4</span>
+        <h2>Outliers</h2>
+      </div>
+      <div class="sc-grid">
+
+        <div class="sc-card sc-card--wide">
+          <h3 class="sc-card-title">What is it?</h3>
+          <p><strong>Outliers</strong> are values that fall unusually far from the rest of the data. The IQR method defines outliers as values beyond the fences: Lower = Q1 − 1.5×IQR and Upper = Q3 + 1.5×IQR. They can represent data errors, rare genuine events, or distinct sub-populations.</p>
+          <div class="sc-formula">Lower fence = Q1 − 1.5 × IQR &nbsp;&nbsp;|&nbsp;&nbsp; Upper fence = Q3 + 1.5 × IQR &nbsp;&nbsp;|&nbsp;&nbsp; IQR = Q3 − Q1</div>
+          <p class="sc-realworld">📊 <strong>Dataset findings:</strong> Petrol Price has <strong>349 outliers</strong> (8.7% of records) — a cluster of unusually low prices (₹69–85/L) that are real regional anomalies, not errors. EV Price has <strong>171 outliers</strong> (₹21.5L+) representing luxury/premium vehicles. Govt Subsidy has <strong>201 outliers</strong> — very high state-level incentives for specific vehicle categories.</p>
+        </div>
+
+        <div class="sc-card sc-card--wide">
+          <h3 class="sc-card-title">Interactive Box Plot — Select a column</h3>
+          <div class="sc-controls" style="margin-bottom:8px">
+            <label>Column
+              <select id="bp-col">
+                <option value="ex_showroom_price_inr_lakhs" selected>EV Price (₹ Lakhs)</option>
+                <option value="battery_capacity_kwh">Battery Capacity (kWh)</option>
+                <option value="driving_range_km">Driving Range (km)</option>
+                <option value="buyer_satisfaction_score">Buyer Satisfaction Score</option>
+                <option value="govt_subsidy_inr">Govt Subsidy (₹)</option>
+                <option value="annual_co2_saved_tons">CO₂ Saved (tons)</option>
+                <option value="petrol_price_per_liter_inr">Petrol Price (₹/L)</option>
+              </select>
+            </label>
+          </div>
+          <canvas id="chart-boxplot" style="height:200px"></canvas>
+          <p class="sc-stat-row" id="bp-info"></p>
+          <p class="sc-hint">Blue box = IQR (middle 50%). Green line = Median. Orange dot = Mean. Red dashed = upper fence. Values beyond the fence are outliers.</p>
+        </div>
+
+        <div class="sc-card">
+          <h3 class="sc-card-title">Outlier Counts from Dataset</h3>
+          <ul class="sc-list">
+            <li><strong>Petrol Price:</strong> 349 outliers (low-price anomalies)</li>
+            <li><strong>Govt Subsidy:</strong> 201 outliers (large state incentives)</li>
+            <li><strong>EV Price:</strong> 171 outliers (premium vehicles ₹21.5L+)</li>
+            <li><strong>Public Chargers:</strong> 111 outliers</li>
+            <li><strong>Battery Capacity:</strong> 72 outliers (large battery EVs)</li>
+            <li><strong>Driving Range:</strong> 70 outliers (long-range EVs 630km+)</li>
+            <li><strong>Satisfaction Score:</strong> 19 outliers (very low ratings)</li>
+            <li><strong>CO₂ Saved:</strong> 0 outliers</li>
+          </ul>
+        </div>
+
+        <div class="sc-card">
+          <h3 class="sc-card-title">Python Implementation</h3>
+          <pre class="sc-code"><code>import pandas as pd
+import numpy as np
+
+df = pd.read_csv("ev_data_clean.csv")
+
+def iqr_outliers(series, k=1.5):
+    q1 = series.quantile(0.25)
+    q3 = series.quantile(0.75)
+    iqr = q3 - q1
+    lo, hi = q1 - k*iqr, q3 + k*iqr
+    mask = (series < lo) | (series > hi)
+    return series[mask], lo, hi
+
+price = df["ex_showroom_price_inr_lakhs"]
+out, lo, hi = iqr_outliers(price)
+print(f"Outliers: {len(out)} / {len(price)}")
+print(f"Upper fence: ₹{hi:.2f}L")
+print(out.describe())</code></pre>
+        </div>
+
+        <div class="sc-card">
+          <h3 class="sc-card-title">📝 Practice Question</h3>
+          <p>EV Price data: Q1 = ₹1.33L, Q3 = ₹9.37L. Calculate IQR, upper fence, and state whether a car priced at ₹25L is an outlier.</p>
+          <button class="sc-reveal-btn" data-answer="IQR = Q3 − Q1 = 9.37 − 1.33 = ₹8.04L. Upper fence = Q3 + 1.5×IQR = 9.37 + 12.06 = ₹21.43L. Yes, ₹25L exceeds the upper fence and is classified as an outlier — it represents a premium EV far above the typical price range.">Show answer</button>
+          <p class="sc-answer" hidden></p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         5. PERCENTILES
+    ══════════════════════════════════════════════════════════════════ -->
+    <section class="sc-section" id="sec-percentiles">
+      <div class="sc-section-head">
+        <span class="sc-badge">5</span>
+        <h2>Percentiles</h2>
+      </div>
+      <div class="sc-grid">
+
+        <div class="sc-card sc-card--wide">
+          <h3 class="sc-card-title">What is it?</h3>
+          <p>A <strong>percentile</strong> is the value below which a given percentage of observations fall. P50 = median. P25/P75 = Q1/Q3. Percentiles are more robust than the mean when data is skewed, since they are not affected by extreme outliers.</p>
+          <div class="sc-formula">P<sub>k</sub> position = (k/100) × (n+1) in sorted data &nbsp;&nbsp;|&nbsp;&nbsp; IQR = P75 − P25</div>
+          <p class="sc-realworld">📊 <strong>Dataset insight:</strong> For EV Price, P25 = ₹1.33L and P75 = ₹9.37L. The wide IQR (₹8.04L) reflects a highly heterogeneous market — budget two-wheelers at the low end, premium cars at the top. A buyer at P90 for Driving Range (≈530 km) outperforms 90% of all EVs in the fleet.</p>
+        </div>
+
+        <div class="sc-card sc-card--wide">
+          <h3 class="sc-card-title">Interactive Percentile Chart — Select column &amp; percentile</h3>
+          <div class="sc-controls" style="margin-bottom:8px">
+            <label>Column
+              <select id="pct-col">
+                <option value="buyer_satisfaction_score" selected>Buyer Satisfaction Score</option>
+                <option value="ex_showroom_price_inr_lakhs">EV Price (₹ Lakhs)</option>
+                <option value="driving_range_km">Driving Range (km)</option>
+                <option value="battery_capacity_kwh">Battery Capacity (kWh)</option>
+                <option value="annual_co2_saved_tons">CO₂ Saved (tons)</option>
+                <option value="petrol_price_per_liter_inr">Petrol Price (₹/L)</option>
+                <option value="govt_subsidy_inr">Govt Subsidy (₹)</option>
+              </select>
+            </label>
+            <label>Percentile &nbsp;
+              <input type="range" id="pct-k" min="1" max="99" value="75" step="1">
+              <span id="pct-k-val">75th</span>
+            </label>
+          </div>
+          <canvas id="chart-percentile" style="height:200px"></canvas>
+          <p class="sc-hint">Darker bars = data below the selected percentile. Green line = the percentile cut-off. The label shows how many EVs fall below that value.</p>
+        </div>
+
+        <div class="sc-card">
+          <h3 class="sc-card-title">Key Percentile Values from Dataset</h3>
+          <table class="sc-mini-table">
+            <thead><tr><th>Column</th><th>P25</th><th>P50</th><th>P75</th></tr></thead>
+            <tbody>
+              <tr><td>EV Price</td><td>₹1.33L</td><td>₹1.52L</td><td>₹9.37L</td></tr>
+              <tr><td>Battery (kWh)</td><td>3.7</td><td>4.4</td><td>25.6</td></tr>
+              <tr><td>Range (km)</td><td>149</td><td>185</td><td>341</td></tr>
+              <tr><td>Satisfaction</td><td>3.9</td><td>4.2</td><td>4.5</td></tr>
+              <tr><td>Subsidy (₹)</td><td>11,900</td><td>21,200</td><td>67,600</td></tr>
+              <tr><td>CO₂ (tons)</td><td>0.64</td><td>0.88</td><td>2.26</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sc-card">
+          <h3 class="sc-card-title">Python Implementation</h3>
+          <pre class="sc-code"><code>import pandas as pd
+import numpy as np
+
+df = pd.read_csv("ev_data_clean.csv")
+col = df["driving_range_km"]
+
+# Key percentiles
+for p in [10, 25, 50, 75, 90, 95]:
+    v = np.percentile(col, p)
+    print(f"P{p:2d} = {v:.0f} km")
+
+# IQR and fences
+q1, q3 = col.quantile(0.25), col.quantile(0.75)
+iqr = q3 - q1
+print(f"IQR = {iqr:.0f} km")
+print(f"Upper fence = {q3 + 1.5*iqr:.0f} km")</code></pre>
+        </div>
+
+        <div class="sc-card">
+          <h3 class="sc-card-title">📝 Practice Question</h3>
+          <p>An EV has a driving range of 350 km. Using the dataset values (P25 = 149 km, P50 = 185 km, P75 = 341 km), in which percentile band does this vehicle fall, and what does it mean?</p>
+          <button class="sc-reveal-btn" data-answer="Between P75 and P90 (341–530 km). This vehicle outperforms 75%+ of EVs in the dataset. Its range is above the third quartile, placing it in the top quarter of all vehicles — an above-average to high-performance range for the Indian EV market.">Show answer</button>
+          <p class="sc-answer" hidden></p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/static/statistical-concepts.js"></script>
+</body>
+</html>

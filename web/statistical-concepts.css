@@ -1,0 +1,328 @@
+/* statistical-concepts.css
+   Styles for the Statistical Concepts page.
+   Extends the existing design system without modifying styles.css.
+*/
+
+/* ── Page layout ─────────────────────────────────────────────────────────── */
+.sc-main {
+  padding-bottom: 72px;
+}
+
+.sc-topbar {
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 32px;
+  align-items: flex-start;
+}
+
+/* ── Concept nav pills ───────────────────────────────────────────────────── */
+.sc-nav-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.sc-pill {
+  height: 34px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
+  background: white;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 160ms ease;
+  white-space: nowrap;
+}
+.sc-pill:hover {
+  border-color: #3b82f6;
+  color: #3b82f6;
+  background: rgba(59,130,246,0.06);
+}
+.sc-pill.active {
+  border-color: #3b82f6;
+  background: #3b82f6;
+  color: white;
+}
+
+/* ── Section blocks ──────────────────────────────────────────────────────── */
+.sc-section {
+  margin-bottom: 56px;
+  scroll-margin-top: 24px;
+}
+
+.sc-section-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.sc-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #3b82f6;
+  color: white;
+  font-family: "Manrope", sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.sc-section-head h2 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+/* ── Card grid ───────────────────────────────────────────────────────────── */
+.sc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sc-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px 24px;
+  box-shadow: 0 4px 16px rgba(31, 45, 61, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sc-card--wide {
+  grid-column: span 2;
+}
+
+.sc-card-title {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  font-family: "Manrope", sans-serif;
+}
+
+.sc-card p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+/* ── Formula block ───────────────────────────────────────────────────────── */
+.sc-formula {
+  background: #f0f7ff;
+  border-left: 3px solid #3b82f6;
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  font-family: "Courier New", monospace;
+  font-size: 12.5px;
+  color: #1e40af;
+  line-height: 1.6;
+}
+
+/* ── Real-world example ──────────────────────────────────────────────────── */
+.sc-realworld {
+  background: var(--canvas);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px !important;
+  color: var(--muted) !important;
+  border: 1px solid var(--line);
+}
+
+/* ── List ────────────────────────────────────────────────────────────────── */
+.sc-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+  line-height: 2;
+  color: var(--ink);
+}
+
+.sc-list li strong { color: #3b82f6; }
+
+/* ── Code block ──────────────────────────────────────────────────────────── */
+.sc-code {
+  margin: 0;
+  padding: 14px 16px;
+  background: #0f172a;
+  border-radius: 8px;
+  overflow-x: auto;
+  flex: 1;
+}
+
+.sc-code code {
+  font-family: "Fira Code", "Courier New", monospace;
+  font-size: 11.5px;
+  line-height: 1.75;
+  color: #e2e8f0;
+  white-space: pre;
+  display: block;
+}
+
+/* ── Canvas charts ───────────────────────────────────────────────────────── */
+canvas {
+  display: block;
+  width: 100%;
+  height: 220px;
+  border-radius: 8px;
+  background: white;
+}
+
+.sc-card--wide canvas {
+  height: 220px;
+}
+
+#chart-boxplot,
+#chart-percentile {
+  height: 240px;
+}
+
+/* ── Slider controls ─────────────────────────────────────────────────────── */
+.sc-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 8px 0 2px;
+}
+
+.sc-controls label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.sc-controls input[type="range"] {
+  width: 110px;
+  accent-color: #3b82f6;
+  cursor: pointer;
+}
+
+.sc-controls span {
+  min-width: 28px;
+  text-align: right;
+  color: #3b82f6;
+  font-weight: 800;
+  font-size: 12px;
+}
+
+/* ── Hint text ───────────────────────────────────────────────────────────── */
+.sc-hint {
+  font-size: 11.5px !important;
+  color: var(--muted) !important;
+  margin: 0 !important;
+  font-style: italic;
+}
+
+/* ── Stat info row ───────────────────────────────────────────────────────── */
+.sc-stat-row {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+  padding: 6px 0 2px;
+  line-height: 1.8;
+}
+.sc-stat-row strong { color: var(--ink); }
+
+/* ── Mini table ──────────────────────────────────────────────────────────── */
+.sc-mini-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.sc-mini-table th {
+  background: #f0f7ff;
+  color: #1e40af;
+  font-weight: 700;
+  padding: 6px 10px;
+  text-align: left;
+  border-bottom: 1.5px solid #bfdbfe;
+}
+.sc-mini-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+.sc-mini-table tbody tr:last-child td { border-bottom: 0; }
+.sc-mini-table tbody tr:hover { background: #f0f7ff; }
+
+/* ── select in controls ──────────────────────────────────────────────────── */
+.sc-controls select {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 3px 6px;
+  font-size: 12px;
+  color: var(--ink);
+  background: white;
+  cursor: pointer;
+}
+
+/* ── Practice question ───────────────────────────────────────────────────── */
+.sc-reveal-btn {
+  align-self: flex-start;
+  height: 32px;
+  padding: 0 14px;
+  border: 1.5px solid #3b82f6;
+  border-radius: 7px;
+  background: white;
+  color: #3b82f6;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 150ms ease;
+}
+.sc-reveal-btn:hover,
+.sc-reveal-btn--open {
+  background: #3b82f6;
+  color: white;
+}
+
+.sc-answer {
+  margin: 0 !important;
+  padding: 10px 14px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  font-size: 13px !important;
+  color: #166534 !important;
+  line-height: 1.6;
+}
+
+/* ── Nav link style override for <a> tags in sidebar ─────────────────────── */
+a.nav-item {
+  text-decoration: none;
+}
+a.download-link {
+  text-decoration: none;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 980px) {
+  .sc-grid { grid-template-columns: 1fr; }
+  .sc-card--wide { grid-column: 1; }
+}
+
+@media (max-width: 680px) {
+  .sc-nav-pills { gap: 6px; }
+  .sc-pill { height: 30px; padding: 0 10px; font-size: 11px; }
+  .sc-grid { gap: 12px; }
+  .sc-card { padding: 16px 18px; }
+  canvas { height: 180px !important; }
+  .sc-formula { font-size: 11px; }
+  .sc-code code { font-size: 10.5px; }
+}
